@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>CRISSss Restaurant - Sistem Pembayaran Lengkap</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #c62828;
+            --primary-dark: #8e0000;
+            --secondary: #ffd700;
+            --accent: #388e3c;
+            --light: #fff9c4;
+            --dark: #212121;
+            --gray: #757575;
+            --light-gray: #f5f5f5;
+            --blue: #1a73e8;
+            --green: #0d9d58;
+            --orange: #ff6d00;
+            --purple: #8e24aa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f9f9f9 0%, #fff8e1 100%);
+            color: var(--dark);
+            min-height: 100vh;
+        }
+
+        /* Header & Navigation */
+        .header {
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--secondary);
+        }
+
+        /* Cart Button */
+        #cart {
+            background: var(--secondary);
+            color: var(--dark);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        #cart:hover {
+            background: #ffea00;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 8px rgba(0,0,0,0.15);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 40px 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            background: var(--secondary);
+            color: var(--dark);
+            border: none;
+            padding: 15px 35px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cta-button:hover {
+            background: white;
+            transform: scale(1.05);
+        }
+
+        /* Menu Grid */
+        .section-title {
+            text-align: center;
+            margin: 40px 0 30px;
+            color: var(--primary);
+            font-size: 2.2rem;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #f0f0f0;
+        }
+
+        .menu-content {
+            padding: 20px;
+        }
+
+        .menu-content h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        .menu-content p {
+            color: var(--gray);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .price {
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .card-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .card-buttons button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-add {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-add:hover {
+            background: #2e7d32;
+        }
+
+        .btn-order {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-order:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Cart Modal */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 350px;
+            height: 100%;
+            background: white;
+            box-shadow: -3px 0 15px rgba(0,0,0,0.1);
+            z-index: 1001;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .cart-modal.active {
+            display: block;
+            animation: slideInRight 0.3s ease-out;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .cart-header h2 {
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--gray);
+            transition: color 0.3s;
+        }
+
+        .close-cart:hover {
+            color: var(--primary);
+        }
+
+        .cart-items {
+            margin-bottom: 20px;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .cart-item-info h4 {
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cart-item-controls button {
+            background: var(--light-gray);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .cart-total {
+            font-weight: bold;
+            font-size: 1.3rem;
+            text-align: right;
+            margin: 20px 0;
+            padding-top: 15px;
+            border-top: 2px solid var(--light-gray);
+            color: var(--primary);
+        }
+
+        .cart-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-checkout, .btn-clear {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-checkout {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-checkout:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-clear {
+            background: var(--light-gray);
+            color: var(--gray);
+        }
+
+        .btn-clear:hover {
+            background: #e0e0e0;
+        }
+
+        /* Order Form */
+        .order-form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .order-summary {
+            background: var(--light-gray);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--primary);
+            border-bottom: none;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        /* Payment Methods Section */
+        .payment-methods-container {
+            margin: 30px 0;
+        }
+
+        .payment-methods-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .payment-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .payment-tab {
+            padding: 10px 20px;
+            background: var(--light-gray);
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .payment-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .payment-tab:hover:not(.active) {
+            background: #e0e0e0;
+        }
+
+        .payment-content {
+            display: none;
+        }
+
+        .payment-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Payment Options Grid */
+        .payment-options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .payment-option-card {
+            padding: 20px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            background: white;
+        }
+
+        .payment-option-card:hover, .payment-option-card.active {
+            border-color: var(--primary);
+            background: rgba(198, 40, 40, 0.05);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .payment-option-card i {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .bank-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .bca { background: #1a3e8b; }
+        .bri { background: #0055a4; }
+        .mandiri { background: #00a2af; }
+        .bni { background: #0066b3; }
+        .dana { background: #1089ff; }
+        .ovo { background: #4c2a86; }
+        .gopay { background: #00aa13; }
+        .shopeepay { background: #ee4d2d; }
+        .linkaja { background: #e71d36; }
+
+        /* Payment Detail Section */
+        .payment-detail {
+            margin-top: 25px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+            display: none;
+        }
+
+        .payment-detail.active {
+            display: block;
+            animation: slideIn 0.5s;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .payment-instruction {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .payment-step {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .payment-step:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .qr-code-container {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px dashed #ddd;
+            border-radius: 10px;
+            font-size: 2rem;
+            color: var(--gray);
+        }
+
+        /* Countdown Timer */
+        .payment-timer {
+            background: linear-gradient(to right, #ff6b6b, #ee5a52);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .payment-timer.active {
+            display: block;
+        }
+
+        .timer-text {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        #timer {
+            font-size: 2rem;
+            font-weight: bold;
+            font-family: monospace;
+            background: rgba(0,0,0,0.2);
+            padding: 10px 20px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        /* Payment History */
+        .payment-history {
+            margin-top: 40px;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .history-table th {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .history-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .status.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status.failed {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Rating Section */
+        .rating-section {
+            background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 40px;
+            text-align: center;
+            border-left: 5px solid var(--accent);
+        }
+
+        .rating-section h3 {
+            color: var(--accent);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .rating-desc {
+            color: var(--gray);
+            margin-bottom: 20px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-rating {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .btn-rating:hover {
+            background: #2e7d32;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p {
+            line-height: 1.6;
+            color: #ccc;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .menu-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .cart-modal {
+                width: 100%;
+            }
+            
+            .payment-options-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .payment-tabs {
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+        }
+
+        /* Success Page */
+        .success-container {
+            text-align: center;
+            padding: 50px 20px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .success-icon {
+            font-size: 5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .success-message {
+            background: #e8f5e9;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .order-details {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .order-details h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .order-details p {
+            margin-bottom: 10px;
+            padding-left: 30px;
+        }
+
+        /* Payment Modal */
+        .payment-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1002;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .payment-modal.active {
+            display: flex;
+        }
+
+        .payment-modal-content {
+            background: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 15px;
+            padding: 30px;
+            position: relative;
+            animation: modalIn 0.3s;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        /* Fix untuk animasi */
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Fix untuk notification */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.3s ease-out;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header & Navigation -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="#" class="logo" onclick="tampil('HOME'); return false;">
+                <i class="fas fa-utensils"></i> CRISSss Restaurant
+            </a>
+            
+            <div class="nav-links">
+                <a href="#" onclick="tampil('HOME'); return false;" class="active">
+                    <i class="fas fa-home"></i> HOME
+                </a>
+                <a href="#" onclick="tampil('MENU'); return false;">
+                    <i class="fas fa-burger"></i> MENU
+                </a>
+                <a href="#" onclick="tampil('PAYMENT'); return false;">
+                    <i class="fas fa-credit-card"></i> PEMBAYARAN
+                </a>
+                <a href="#" onclick="tampil('kontak'); return false;">
+                    <i class="fas fa-address-book"></i> KONTAK
+                </a>
+            </div>
+            
+            <button id="cart">
+                <i class="fas fa-shopping-cart"></i> 
+                Keranjang (<span id="cart-count">0</span>)
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <div class="container" id="hasil">
+            <!-- Default Home Content -->
+            <div class="hero">
+                <h1>Selamat Datang di CRISSss Restaurant</h1>
+                <p>Nikmati pengalaman kuliner terbaik dengan berbagai pilihan menu spesial kami. Dari hidangan tradisional hingga modern, semua dibuat dengan bahan-bahan segar dan cita rasa autentik.</p>
+                <button class="cta-button" onclick="tampil('MENU')">
+                    <i class="fas fa-arrow-right"></i> LIHAT MENU KAMI
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h2><i class="fas fa-shopping-cart"></i> Keranjang Belanja</h2>
+            <button class="close-cart" onclick="closeCart()">×</button>
+        </div>
+        
+        <div class="cart-items" id="cartItems">
+            <p style="text-align: center; color: #666; padding: 20px;">Keranjang masih kosong</p>
+        </div>
+        
+        <div class="cart-total" id="cartTotal">
+            Total: Rp 0
+        </div>
+        
+        <div class="cart-actions">
+            <button class="btn-checkout" onclick="pesanSemua()">
+                <i class="fas fa-check-circle"></i> LANJUTKAN PEMESANAN
+            </button>
+            <button class="btn-clear" onclick="clearCart()">
+                <i class="fas fa-trash"></i> KOSONGKAN KERANJANG
+            </button>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="payment-modal" id="paymentModal">
+        <div class="payment-modal-content">
+            <button class="close-modal" onclick="closePaymentModal()">×</button>
+            <div id="paymentModalContent">
+                <!-- Content akan diisi oleh JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CRISSss Restaurant</h3>
+                    <p>Restaurant dengan cita rasa autentik yang memadukan tradisi dan modernitas. Setiap hidangan dibuat dengan bahan terbaik dan penuh cinta.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Metode Pembayaran</h3>
+                    <p>Kami menerima berbagai metode pembayaran:</p>
+                    <p style="margin-top: 10px; font-size: 1.5rem;">
+                        <i class="fab fa-cc-visa" style="color: #1a1f71;"></i>
+                        <i class="fab fa-cc-mastercard" style="color: #eb001b; margin-left: 10px;"></i>
+                        <i class="fab fa-google-pay" style="color: #4285F4; margin-left: 10px;"></i>
+                        <i class="fab fa-apple-pay" style="color: #000000; margin-left: 10px;"></i>
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Follow Kami</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 CRISSss Restaurant. All rights reserved. | Sistem Pembayaran Lengkap
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ==================== DATA KERANJANG ====================
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let currentPaymentMethod = 'cod';
+        let paymentTimer = null;
+        let countdownTime = 900; // 15 menit dalam detik
+
+        // Update tampilan keranjang
+        function updateCart() {
+            const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+            const cartTotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            
+            document.getElementById("cart-count").textContent = cartCount;
+            
+            const cartItems = document.getElementById("cartItems");
+            const cartTotalElement = document.getElementById("cartTotal");
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p style="text-align: center; color: #666; padding: 20px;">Keranjang masih kosong</p>';
+            } else {
+                let itemsHTML = '';
+                cart.forEach((item, index) => {
+                    const itemTotal = item.price * item.quantity;
+                    itemsHTML += `
+                        <div class="cart-item">
+                            <div class="cart-item-info">
+                                <h4>${item.name}</h4>
+                                <div class="cart-item-price">Rp ${item.price.toLocaleString()} × ${item.quantity}</div>
+                            </div>
+                            <div class="cart-item-controls">
+                                <button onclick="changeQuantity(${index}, -1)">-</button>
+                                <span>${item.quantity}</span>
+                                <button onclick="changeQuantity(${index}, 1)">+</button>
+                            </div>
+                        </div>
+                    `;
+                });
+                cartItems.innerHTML = itemsHTML;
+            }
+            
+            cartTotalElement.textContent = `Total: Rp ${cartTotal.toLocaleString()}`;
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        // Fungsi untuk mengubah jumlah item di keranjang
+        function changeQuantity(index, change) {
+            if (cart[index]) {
+                cart[index].quantity += change;
+                
+                if (cart[index].quantity <= 0) {
+                    cart.splice(index, 1);
+                }
+                
+                updateCart();
+            }
+        }
+
+        // Fungsi untuk menambah item ke keranjang
+        function addToCart(itemName, itemPrice) {
+            const existingItem = cart.find(item => item.name === itemName);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    name: itemName,
+                    price: itemPrice,
+                    quantity: 1
+                });
+            }
+            
+            updateCart();
+            showNotification(`${itemName} telah ditambahkan ke keranjang!`);
+        }
+
+        // Fungsi untuk mengosongkan keranjang
+        function clearCart() {
+            if (cart.length === 0) {
+                showNotification('Keranjang sudah kosong!', 'info');
+                return;
+            }
+            
+            if (confirm('Apakah Anda yakin ingin mengosongkan keranjang?')) {
+                cart = [];
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCart();
+                closeCart();
+                showNotification('Keranjang telah dikosongkan');
+            }
+        }
+
+        // Fungsi notifikasi
+        function showNotification(message, type = 'success') {
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            const bgColor = type === 'success' ? 'var(--accent)' : 
+                           type === 'warning' ? 'var(--orange)' : 
+                           type === 'info' ? 'var(--blue)' : 'var(--primary)';
+            
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.innerHTML = `
+                <div style="position: fixed; bottom: 20px; right: 20px; background: ${bgColor}; color: white; padding: 15px 20px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); z-index: 10000; display: flex; align-items: center; gap: 10px; animation: slideIn 0.3s ease-out;">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'warning' ? 'exclamation-triangle' : type === 'info' ? 'info-circle' : 'info-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Fungsi untuk membuka/menutup modal keranjang
+        function toggleCart() {
+            const modal = document.getElementById("cartModal");
+            modal.classList.toggle("active");
+        }
+
+        function closeCart() {
+            document.getElementById("cartModal").classList.remove("active");
+        }
+
+        // Event listener untuk tombol keranjang
+        document.getElementById("cart").addEventListener("click", toggleCart);
+
+        // Fungsi untuk memesan semua item di keranjang
+        function pesanSemua() {
+            if (cart.length === 0) {
+                showNotification('Keranjang masih kosong!', 'warning');
+                return;
+            }
+            
+            closeCart();
+            showOrderForm();
+        }
+
+        // ==================== SISTEM PEMBAYARAN LENGKAP ====================
+        function showPaymentMethods() {
+            document.getElementById("hasil").innerHTML = `
+                <div class="section-title">
+                    <i class="fas fa-credit-card"></i> Sistem Pembayaran Lengkap
+                </div>
+                
+                <div class="payment-methods-container">
+                    <div class="payment-methods-header">
+                        <h3 style="color: var(--primary);">Pilih Metode Pembayaran</h3>
+                        <span style="color: var(--gray);">Pilih metode yang paling nyaman untuk Anda</span>
+                    </div>
+                    
+                    <!-- Tabs untuk kategori pembayaran -->
+                    <div class="payment-tabs">
+                        <button class="payment-tab active" onclick="showPaymentCategory('all')">
+                            <i class="fas fa-th"></i> Semua
+                        </button>
+                        <button class="payment-tab" onclick="showPaymentCategory('bank')">
+                            <i class="fas fa-university"></i> Transfer Bank
+                        </button>
+                        <button class="payment-tab" onclick="showPaymentCategory('ewallet')">
+                            <i class="fas fa-wallet"></i> E-Wallet
+                        </button>
+                        <button class="payment-tab" onclick="showPaymentCategory('cod')">
+                            <i class="fas fa-money-bill-wave"></i> COD
+                        </button>
+                        <button class="payment-tab" onclick="showPaymentCategory('virtual')">
+                            <i class="fas fa-qrcode"></i> Virtual Account
+                        </button>
+                    </div>
+                    
+                    <!-- Grid metode pembayaran -->
+                    <div id="paymentOptionsGrid" class="payment-options-grid">
+                        ${generatePaymentOptions()}
+                    </div>
+                    
+                    <!-- Detail pembayaran akan muncul di sini -->
+                    <div id="paymentDetail" class="payment-detail"></div>
+                    
+                    <!-- Countdown timer -->
+                    <div id="paymentTimer" class="payment-timer">
+                        <div class="timer-text">
+                            <i class="fas fa-clock"></i> Selesaikan pembayaran dalam:
+                        </div>
+                        <div id="timer">15:00</div>
+                        <p style="margin-top: 10px; font-size: 0.9rem;">Setelah waktu habis, pesanan akan dibatalkan</p>
+                    </div>
+                </div>
+                
+                <!-- History Pembayaran -->
+                <div class="payment-history">
+                    <h3 style="color: var(--primary); margin-bottom: 20px;">
+                        <i class="fas fa-history"></i> Riwayat Pembayaran
+                    </h3>
+                    <div id="paymentHistoryTable">
+                        ${generatePaymentHistory()}
+                    </div>
+                </div>
+            `;
+            
+            // Set default payment method
+            setTimeout(() => selectPaymentMethod('cod'), 100);
+        }
+
+        // Generate payment options
+        function generatePaymentOptions() {
+            const paymentMethods = [
+                { id: 'cod', name: 'COD', icon: 'fas fa-money-bill-wave', color: '#27ae60', category: 'cod', desc: 'Bayar di tempat saat pesanan sampai' },
+                { id: 'bca', name: 'BCA', icon: 'fas fa-university', color: '#1a3e8b', category: 'bank', desc: 'Bank Central Asia' },
+                { id: 'bri', name: 'BRI', icon: 'fas fa-university', color: '#0055a4', category: 'bank', desc: 'Bank Rakyat Indonesia' },
+                { id: 'mandiri', name: 'Mandiri', icon: 'fas fa-university', color: '#00a2af', category: 'bank', desc: 'Bank Mandiri' },
+                { id: 'bni', name: 'BNI', icon: 'fas fa-university', color: '#0066b3', category: 'bank', desc: 'Bank Negara Indonesia' },
+                { id: 'dana', name: 'DANA', icon: 'fas fa-wallet', color: '#1089ff', category: 'ewallet', desc: 'Dompet Digital DANA' },
+                { id: 'ovo', name: 'OVO', icon: 'fas fa-wallet', color: '#4c2a86', category: 'ewallet', desc: 'Dompet Digital OVO' },
+                { id: 'gopay', name: 'GoPay', icon: 'fas fa-wallet', color: '#00aa13', category: 'ewallet', desc: 'Dompet Digital GoPay' },
+                { id: 'shopeepay', name: 'ShopeePay', icon: 'fas fa-wallet', color: '#ee4d2d', category: 'ewallet', desc: 'Dompet Digital Shopee' },
+                { id: 'linkaja', name: 'LinkAja', icon: 'fas fa-wallet', color: '#e71d36', category: 'ewallet', desc: 'Dompet Digital LinkAja' },
+                { id: 'va_bca', name: 'VA BCA', icon: 'fas fa-qrcode', color: '#1a3e8b', category: 'virtual', desc: 'Virtual Account BCA' },
+                { id: 'va_mandiri', name: 'VA Mandiri', icon: 'fas fa-qrcode', color: '#00a2af', category: 'virtual', desc: 'Virtual Account Mandiri' }
+            ];
+
+            return paymentMethods.map(method => `
+                <div class="payment-option-card" onclick="selectPaymentMethod('${method.id}')" data-category="${method.category}">
+                    <i class="${method.icon}" style="color: ${method.color};"></i>
+                    <h4>${method.name}</h4>
+                    <p style="font-size: 0.85rem; color: var(--gray); margin-top: 5px;">${method.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        // Show payment category
+        function showPaymentCategory(category) {
+            // Update active tab
+            document.querySelectorAll('.payment-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+            
+            // Show/hide payment options
+            const cards = document.querySelectorAll('.payment-option-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Select payment method
+        function selectPaymentMethod(methodId) {
+            // Remove active class from all cards
+            document.querySelectorAll('.payment-option-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            // Add active class to selected card
+            const selectedCard = document.querySelector(`[onclick="selectPaymentMethod('${methodId}')"]`);
+            if (selectedCard) {
+                selectedCard.classList.add('active');
+            }
+            
+            currentPaymentMethod = methodId;
+            
+            // Show payment details
+            showPaymentDetails(methodId);
+        }
+
+        // Show payment details
+        function showPaymentDetails(methodId) {
+            const paymentDetails = {
+                'cod': {
+                    title: 'Cash On Delivery (COD)',
+                    steps: [
+                        'Pesan makanan melalui website/WA',
+                        'Pesanan akan diproses dan dikirim',
+                        'Bayar langsung ke kurir saat makanan sampai',
+                        'Dapatkan struk pembayaran'
+                    ],
+                    note: 'Tidak ada biaya tambahan untuk COD'
+                },
+                'bca': {
+                    title: 'Transfer Bank BCA',
+                    account: '1234567890',
+                    name: 'CRISSss Restaurant',
+                    steps: [
+                        'Transfer ke rekening BCA: 1234567890 a/n CRISSss Restaurant',
+                        'Jumlah transfer: Sesuai total pesanan',
+                        'Simpan bukti transfer',
+                        'Konfirmasi pembayaran via WhatsApp'
+                    ]
+                },
+                'bri': {
+                    title: 'Transfer Bank BRI',
+                    account: '0987654321',
+                    name: 'CRISSss Restaurant',
+                    steps: [
+                        'Transfer ke rekening BRI: 0987654321 a/n CRISSss Restaurant',
+                        'Jumlah transfer: Sesuai total pesanan',
+                        'Simpan bukti transfer',
+                        'Konfirmasi pembayaran via WhatsApp'
+                    ]
+                },
+                'dana': {
+                    title: 'DANA E-Wallet',
+                    account: '081234567890',
+                    name: 'CRISSss Restaurant',
+                    steps: [
+                        'Buka aplikasi DANA',
+                        'Pilih "Kirim Uang"',
+                        'Masukkan nomor: 081234567890',
+                        'Kirim sesuai total pesanan'
+                    ]
+                },
+                'ovo': {
+                    title: 'OVO E-Wallet',
+                    account: '081234567890',
+                    name: 'CRISSss Restaurant',
+                    steps: [
+                        'Buka aplikasi OVO',
+                        'Pilih "Transfer"',
+                        'Masukkan nomor: 081234567890',
+                        'Kirim sesuai total pesanan'
+                    ]
+                },
+                'gopay': {
+                    title: 'GoPay E-Wallet',
+                    account: '081234567890',
+                    name: 'CRISSss Restaurant',
+                    steps: [
+                        'Buka aplikasi Gojek',
+                        'Pilih "GoPay" → "Bayar"',
+                        'Scan QR code atau masukkan nomor: 081234567890',
+                        'Bayar sesuai total pesanan'
+                    ]
+                },
+                'va_bca': {
+                    title: 'Virtual Account BCA',
+                    account: '888880123456789',
+                    name: 'CRISSss Restaurant',
+                    steps: [
+                        'Pilih Virtual Account BCA',
+                        'Nomor VA: 888880123456789',
+                        'Bayar via ATM/Internet Banking/Mobile Banking',
+                        'Pembayaran otomatis terverifikasi'
+                    ]
+                }
+            };
+
+            const detail = paymentDetails[methodId] || paymentDetails['cod'];
+            const cartTotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            
+            let detailHTML = `
+                <h3 style="color: var(--primary); margin-bottom: 15px;">
+                    <i class="fas fa-info-circle"></i> ${detail.title}
+                </h3>
+                
+                <div style="background: white; padding: 20px; border-radius: 10px; margin-bottom: 15px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span>Total Pembayaran:</span>
+                        <span style="font-weight: bold; color: var(--primary); font-size: 1.2rem;">Rp ${cartTotal.toLocaleString()}</span>
+                    </div>
+                    ${detail.account ? `
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span>Nomor Rekening:</span>
+                            <span style="font-weight: bold;">${detail.account}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span>Atas Nama:</span>
+                            <span style="font-weight: bold;">${detail.name}</span>
+                        </div>
+                    ` : ''}
+                </div>
+                
+                <div class="payment-instruction">
+                    <h4 style="color: var(--dark); margin-bottom: 15px;">
+                        <i class="fas fa-list-ol"></i> Cara Pembayaran:
+                    </h4>
+                    ${detail.steps.map((step, index) => `
+                        <div class="payment-step">
+                            <div class="step-number">${index + 1}</div>
+                            <div>${step}</div>
+                        </div>
+                    `).join('')}
+                </div>
+                
+                ${detail.note ? `
+                    <div style="background: #fff3cd; color: #856404; padding: 15px; border-radius: 8px; margin-top: 15px; border-left: 4px solid #ffc107;">
+                        <i class="fas fa-exclamation-circle"></i> <strong>Catatan:</strong> ${detail.note}
+                    </div>
+                ` : ''}
+                
+                <div style="margin-top: 25px; display: flex; gap: 10px;">
+                    <button onclick="startPaymentProcess()" style="flex: 1; background: var(--primary); color: white; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                        <i class="fas fa-check-circle"></i> Konfirmasi Pembayaran
+                    </button>
+                    <button onclick="showQRPayment()" style="flex: 1; background: var(--blue); color: white; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                        <i class="fas fa-qrcode"></i> Tampilkan QR Code
+                    </button>
+                </div>
+            `;
+            
+            const paymentDetail = document.getElementById('paymentDetail');
+            if (paymentDetail) {
+                paymentDetail.innerHTML = detailHTML;
+                paymentDetail.classList.add('active');
+            }
+        }
+
+        // Start payment process
+        function startPaymentProcess() {
+            if (cart.length === 0) {
+                showNotification('Keranjang masih kosong!', 'warning');
+                return;
+            }
+            
+            // Start countdown timer
+            startPaymentTimer();
+            
+            // Show timer
+            const timer = document.getElementById('paymentTimer');
+            if (timer) {
+                timer.classList.add('active');
+            }
+            
+            // Show payment modal
+            showPaymentModal();
+        }
+
+        // Start payment timer
+        function startPaymentTimer() {
+            clearInterval(paymentTimer);
+            countdownTime = 900; // Reset to 15 minutes
+            
+            paymentTimer = setInterval(() => {
+                countdownTime--;
+                const minutes = Math.floor(countdownTime / 60);
+                const seconds = countdownTime % 60;
+                const timerElement = document.getElementById('timer');
+                if (timerElement) {
+                    timerElement.textContent = 
+                        `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                }
+                
+                if (countdownTime <= 0) {
+                    clearInterval(paymentTimer);
+                    showNotification('Waktu pembayaran telah habis!', 'warning');
+                    const timerElement = document.getElementById('paymentTimer');
+                    if (timerElement) {
+                        timerElement.classList.remove('active');
+                    }
+                }
+            }, 1000);
+        }
+
+        // Show QR payment
+        function showQRPayment() {
+            const cartTotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            
+            document.getElementById('paymentModalContent').innerHTML = `
+                <h3 style="color: var(--primary); margin-bottom: 20px; text-align: center;">
+                    <i class="fas fa-qrcode"></i> QR Code Pembayaran
+                </h3>
+                
+                <div class="qr-code-container">
+                    <div class="qr-code">
+                        <i class="fas fa-qrcode" style="font-size: 4rem; color: var(--gray);"></i>
+                    </div>
+                    <p style="margin-top: 15px; color: var(--gray);">Scan QR code untuk pembayaran cepat</p>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <div style="font-size: 1.5rem; font-weight: bold; color: var(--primary);">
+                        Rp ${cartTotal.toLocaleString()}
+                    </div>
+                    <p style="color: var(--gray); margin-top: 10px;">Total yang harus dibayar</p>
+                </div>
+                
+                <div style="margin-top: 25px; background: #f8f9fa; padding: 15px; border-radius: 10px;">
+                    <p style="margin-bottom: 10px;"><strong>Instruksi:</strong></p>
+                    <ol style="padding-left: 20px; color: var(--gray);">
+                        <li>Buka aplikasi e-wallet (GoPay/DANA/OVO/etc)</li>
+                        <li>Pilih fitur "Scan QR Code"</li>
+                        <li>Arahkan kamera ke QR code di atas</li>
+                        <li>Konfirmasi pembayaran</li>
+                    </ol>
+                </div>
+                
+                <button onclick="simulatePaymentSuccess()" style="width: 100%; background: var(--accent); color: white; border: none; padding: 15px; border-radius: 10px; font-weight: bold; cursor: pointer; margin-top: 20px;">
+                    <i class="fas fa-check"></i> Simulasi Pembayaran Berhasil
+                </button>
+            `;
+            
+            document.getElementById('paymentModal').classList.add('active');
+        }
+
+        // Show payment modal
+        function showPaymentModal() {
+            const cartTotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            
+            document.getElementById('paymentModalContent').innerHTML = `
+                <h3 style="color: var(--primary); margin-bottom: 20px; text-align: center;">
+                    <i class="fas fa-credit-card"></i> Konfirmasi Pembayaran
+                </h3>
+                
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                    <h4 style="color: var(--dark); margin-bottom: 15px;">Detail Pesanan:</h4>
+                    <div style="margin-bottom: 10px;">
+                        ${cart.map(item => `
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span>${item.name} (${item.quantity}x)</span>
+                                <span>Rp ${(item.price * item.quantity).toLocaleString()}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding-top: 10px; border-top: 2px solid #ddd; font-weight: bold; font-size: 1.1rem;">
+                        <span>Total:</span>
+                        <span style="color: var(--primary);">Rp ${cartTotal.toLocaleString()}</span>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600;">Metode Pembayaran:</label>
+                    <div style="background: white; padding: 15px; border-radius: 8px; border: 1px solid #ddd;">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-${currentPaymentMethod === 'cod' ? 'money-bill-wave' : 'credit-card'}" 
+                               style="color: ${currentPaymentMethod === 'cod' ? '#27ae60' : '#1a73e8'};"></i>
+                            <div>
+                                <div style="font-weight: bold;">${getPaymentMethodName(currentPaymentMethod)}</div>
+                                <div style="font-size: 0.9rem; color: var(--gray);">${getPaymentMethodDesc(currentPaymentMethod)}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 10px;">
+                    <button onclick="simulatePaymentSuccess()" style="flex: 1; background: var(--accent); color: white; border: none; padding: 15px; border-radius: 8px; font-weight: bold; cursor: pointer;">
+                        <i class="fas fa-check"></i> Bayar Sekarang
+                    </button>
+                    <button onclick="closePaymentModal()" style="flex: 1; background: var(--light-gray); color: var(--gray); border: none; padding: 15px; border-radius: 8px; font-weight: bold; cursor: pointer;">
+                        <i class="fas fa-times"></i> Batal
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('paymentModal').classList.add('active');
+        }
+
+        // Close payment modal
+        function closePaymentModal() {
+            document.getElementById('paymentModal').classList.remove('active');
+        }
+
+        // Simulate payment success
+        function simulatePaymentSuccess() {
+            closePaymentModal();
+            clearInterval(paymentTimer);
+            const timerElement = document.getElementById('paymentTimer');
+            if (timerElement) {
+                timerElement.classList.remove('active');
+            }
+            
+            // Save payment to history
+            const paymentData = {
+                id: 'PAY-' + Date.now().toString().slice(-6),
+                date: new Date().toLocaleString('id-ID'),
+                method: getPaymentMethodName(currentPaymentMethod),
+                amount: cart.reduce((total, item) => total + (item.price * item.quantity), 0),
+                status: 'success'
+            };
+            
+            let payments = JSON.parse(localStorage.getItem('payments')) || [];
+            payments.unshift(paymentData);
+            localStorage.setItem('payments', JSON.stringify(payments));
+            
+            // Clear cart
+            cart = [];
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCart();
+            
+            // Show success page
+            showPaymentSuccessPage(paymentData);
+        }
+
+        // Show payment success page
+        function showPaymentSuccessPage(paymentData) {
+            document.getElementById("hasil").innerHTML = `
+                <div class="success-container">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    
+                    <h1 style="color: var(--accent); margin-bottom: 20px;">✅ Pembayaran Berhasil!</h1>
+                    <p style="font-size: 1.2rem; color: var(--gray); max-width: 600px; margin: 0 auto 30px;">
+                        Pembayaran Anda telah berhasil diproses. Pesanan akan segera diproses dan dikirim.
+                    </p>
+                    
+                    <div class="success-message">
+                        <h3 style="color: var(--primary); margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-receipt"></i> Detail Transaksi
+                        </h3>
+                        <div class="order-details">
+                            <p><strong>ID Transaksi:</strong> ${paymentData.id}</p>
+                            <p><strong>Tanggal:</strong> ${paymentData.date}</p>
+                            <p><strong>Metode Bayar:</strong> ${paymentData.method}</p>
+                            <p><strong>Jumlah:</strong> Rp ${paymentData.amount.toLocaleString()}</p>
+                            <p><strong>Status:</strong> <span class="status success">Berhasil</span></p>
+                        </div>
+                    </div>
+                    
+                    <div style="background: #e3f2fd; padding: 20px; border-radius: 10px; margin: 30px 0;">
+                        <h4 style="color: #4285F4; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-shipping-fast"></i> Status Pengiriman
+                        </h4>
+                        <p>Pesanan Anda sedang diproses dan akan dikirim dalam waktu 30-60 menit.</p>
+                        <p style="margin-top: 10px; font-size: 0.9rem; color: #666;">
+                            <i class="fas fa-phone"></i> Hubungi kami di 081234567890 jika ada pertanyaan
+                        </p>
+                    </div>
+
+                    <!-- Rating Section -->
+                    <div class="rating-section">
+                        <h3><i class="fas fa-star"></i> Beri Rating & Tanggapan</h3>
+                        <p class="rating-desc">Bantu kami meningkatkan pelayanan dengan memberikan rating dan tanggapan tentang pengalaman Anda memesan di CRISSss Restaurant.</p>
+                        <button class="btn-rating" onclick="openRatingForm()">
+                            <i class="fas fa-edit"></i> ISI FORM RATING
+                        </button>
+                        <p style="font-size: 0.9rem; color: var(--gray); margin-top: 15px;">
+                            Form akan terbuka di tab baru. Terima kasih atas partisipasinya!
+                        </p>
+                    </div>
+                    
+                    <div style="margin-top: 40px; display: flex; gap: 15px; justify-content: center;">
+                        <button onclick="tampil('HOME')" style="background: var(--primary); color: white; border: none; padding: 15px 30px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 16px;">
+                            <i class="fas fa-home"></i> KE HOME
+                        </button>
+                        <button onclick="tampil('MENU')" style="background: var(--accent); color: white; border: none; padding: 15px 30px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 16px;">
+                            <i class="fas fa-utensils"></i> PESAN LAGI
+                        </button>
+                        <button onclick="showPaymentMethods()" style="background: var(--blue); color: white; border: none; padding: 15px 30px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 16px;">
+                            <i class="fas fa-history"></i> RIWAYAT
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Generate payment history
+        function generatePaymentHistory() {
+            const payments = JSON.parse(localStorage.getItem('payments')) || [];
+            
+            if (payments.length === 0) {
+                return `
+                    <div style="text-align: center; padding: 40px; color: var(--gray);">
+                        <i class="fas fa-history" style="font-size: 3rem; margin-bottom: 20px; opacity: 0.5;"></i>
+                        <p>Belum ada riwayat pembayaran</p>
+                    </div>
+                `;
+            }
+            
+            let rows = '';
+            payments.slice(0, 10).forEach(payment => {
+                rows += `
+                    <tr>
+                        <td>${payment.id}</td>
+                        <td>${payment.date}</td>
+                        <td>${payment.method}</td>
+                        <td>Rp ${payment.amount.toLocaleString()}</td>
+                        <td><span class="status ${payment.status}">${payment.status === 'success' ? 'Berhasil' : 'Gagal'}</span></td>
+                    </tr>
+                `;
+            });
+            
+            return `
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>ID Transaksi</th>
+                            <th>Tanggal</th>
+                            <th>Metode</th>
+                            <th>Jumlah</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${rows}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        // Helper functions
+        function getPaymentMethodName(id) {
+            const methods = {
+                'cod': 'COD (Bayar di Tempat)',
+                'bca': 'Transfer Bank BCA',
+                'bri': 'Transfer Bank BRI',
+                'mandiri': 'Transfer Bank Mandiri',
+                'bni': 'Transfer Bank BNI',
+                'dana': 'DANA E-Wallet',
+                'ovo': 'OVO E-Wallet',
+                'gopay': 'GoPay E-Wallet',
+                'shopeepay': 'ShopeePay E-Wallet',
+                'linkaja': 'LinkAja E-Wallet',
+                'va_bca': 'Virtual Account BCA',
+                'va_mandiri': 'Virtual Account Mandiri'
+            };
+            return methods[id] || 'COD (Bayar di Tempat)';
+        }
+
+        function getPaymentMethodDesc(id) {
+            const descs = {
+                'cod': 'Bayar saat pesanan sampai',
+                'bca': 'Transfer via BCA',
+                'bri': 'Transfer via BRI',
+                'mandiri': 'Transfer via Mandiri',
+                'bni': 'Transfer via BNI',
+                'dana': 'Via aplikasi DANA',
+                'ovo': 'Via aplikasi OVO',
+                'gopay': 'Via aplikasi GoPay',
+                'shopeepay': 'Via aplikasi Shopee',
+                'linkaja': 'Via aplikasi LinkAja',
+                'va_bca': 'Pembayaran virtual',
+                'va_mandiri': 'Pembayaran virtual'
+            };
+            return descs[id] || 'Pembayaran tunai';
+        }
+
+        // ==================== FORM ORDER DENGAN GOOGLE MAPS ====================
+        function showOrderForm() {
+            if (cart.length === 0) {
+                showNotification('Keranjang masih kosong!', 'warning');
+                return;
+            }
+
+            document.getElementById("hasil").innerHTML = `
+                <div class="section-title">📝 Form Pemesanan</div>
+                <div class="order-form-container">
+                    <p style="text-align:center; color: var(--gray); margin-bottom: 30px; font-size: 1.1rem;">Lengkapi data berikut untuk menyelesaikan pemesanan</p>
+                    
+                    <h3 style="color: var(--primary); margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-shopping-cart"></i> Pesanan Anda
+                    </h3>
+                    <div class="order-summary">
+                        ${cart.map(item => `
+                            <div class="order-item">
+                                <span>${item.name} (${item.quantity}x)</span>
+                                <span style="font-weight: bold; color: var(--accent);">Rp ${(item.price * item.quantity).toLocaleString()}</span>
+                            </div>
+                        `).join('')}
+                        <div class="order-total">
+                            <span>TOTAL PEMBAYARAN</span>
+                            <span style="color: var(--primary);">Rp ${cart.reduce((total, item) => total + (item.price * item.quantity), 0).toLocaleString()}</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Bagian pembayaran akan ditampilkan di sini -->
+                    <div id="paymentSection">
+                        <h3 style="color: var(--primary); margin: 30px 0 15px; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-credit-card"></i> Pilih Metode Pembayaran
+                        </h3>
+                        <div style="text-align: center; margin-bottom: 20px;">
+                            <button onclick="showPaymentMethods()" style="background: var(--primary); color: white; border: none; padding: 12px 25px; border-radius: 8px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-external-link-alt"></i> PILIH METODE PEMBAYARAN
+                            </button>
+                            <p style="font-size: 0.9rem; color: var(--gray); margin-top: 10px;">
+                                Klik untuk melihat semua metode pembayaran yang tersedia
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <h3 style="color: var(--primary); margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-user"></i> Data Pemesan
+                    </h3>
+                    <div class="form-group">
+                        <label><i class="fas fa-user-circle"></i> Nama Lengkap</label>
+                        <input type="text" id="namaPemesan" class="form-control" placeholder="Masukkan nama lengkap" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-phone"></i> Nomor WhatsApp</label>
+                        <input type="tel" id="whatsappPemesan" class="form-control" placeholder="Contoh: 081234567890" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-map-marker-alt"></i> Alamat Pengiriman</label>
+                        <input type="text" id="alamatPemesan" class="form-control" placeholder="Masukkan alamat lengkap untuk pengiriman" required>
+                        <div style="font-size: 0.9rem; color: var(--gray); margin-top: 8px; display: flex; align-items: center; gap: 5px;">
+                            <i class="fas fa-info-circle"></i>
+                            <span>Pastikan alamat lengkap dan jelas untuk memudahkan kurir</span>
+                        </div>
+                    </div>
+                    
+                    <button type="button" class="btn-rating" style="margin-bottom: 20px;" onclick="openGoogleMaps()">
+                        <i class="fas fa-map"></i> Buka Alamat di Google Maps
+                    </button>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-sticky-note"></i> Catatan untuk Kurir (Opsional)</label>
+                        <textarea id="catatanPesanan" class="form-control" rows="3" placeholder="Contoh: rumah warna hijau, dekat minimarket, pagar hitam, dll."></textarea>
+                    </div>
+                    
+                    <button class="btn-checkout" style="width: 100%; padding: 15px; font-size: 1.1rem; margin-top: 20px;" onclick="submitOrder()">
+                        <i class="fas fa-paper-plane"></i> KIRIM PESANAN
+                    </button>
+                    
+                    <button onclick="tampil('MENU')" style="background: var(--light-gray); color: var(--gray); border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px;">
+                        <i class="fas fa-arrow-left"></i> KEMBALI KE MENU
+                    </button>
+
+                    <!-- Rating Section -->
+                    <div class="rating-section">
+                        <h3><i class="fas fa-star"></i> Beri Rating & Tanggapan</h3>
+                        <p class="rating-desc">Bantu kami meningkatkan pelayanan dengan memberikan rating dan tanggapan tentang pengalaman Anda memesan di CRISSss Restaurant.</p>
+                        <button class="btn-rating" onclick="openRatingForm()">
+                            <i class="fas fa-edit"></i> ISI FORM RATING
+                        </button>
+                        <p style="font-size: 0.9rem; color: var(--gray); margin-top: 15px;">
+                            <i class="fas fa-external-link-alt"></i> Form akan terbuka di tab baru
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Fungsi untuk membuka Google Maps
+        function openGoogleMaps() {
+            const alamatInput = document.getElementById('alamatPemesan');
+            const alamat = alamatInput ? alamatInput.value.trim() : '';
+            
+            if (!alamat) {
+                showNotification('Silakan masukkan alamat terlebih dahulu!', 'warning');
+                if (alamatInput) alamatInput.focus();
+                return;
+            }
+            
+            const encodedAlamat = encodeURIComponent(alamat);
+            const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodedAlamat}`;
+            window.open(googleMapsUrl, '_blank');
+            showNotification('Google Maps telah dibuka di tab baru');
+        }
+
+        // Fungsi untuk membuka form rating
+        function openRatingForm() {
+            const ratingFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSd2F4Kg0zMHZdxtw_coh6HFdk2qeZJJnmBOusisVjaDvcj7Cw/viewform?usp=sf_link";
+            window.open(ratingFormUrl, '_blank');
+            showNotification('Form rating dibuka di tab baru. Terima kasih!');
+        }
+
+        // Fungsi untuk submit order
+        function submitOrder() {
+            const nama = document.getElementById('namaPemesan') ? document.getElementById('namaPemesan').value.trim() : '';
+            const whatsapp = document.getElementById('whatsappPemesan') ? document.getElementById('whatsappPemesan').value.trim() : '';
+            const alamat = document.getElementById('alamatPemesan') ? document.getElementById('alamatPemesan').value.trim() : '';
+            const catatan = document.getElementById('catatanPesanan') ? document.getElementById('catatanPesanan').value.trim() : '';
+            
+            if (!nama || !whatsapp || !alamat) {
+                showNotification('Harap lengkapi semua data yang wajib diisi!', 'warning');
+                return;
+            }
+            
+            if (!/^08[0-9]{9,12}$/.test(whatsapp)) {
+                showNotification('Nomor WhatsApp tidak valid! Harus diawali 08 dan 10-13 digit.', 'warning');
+                return;
+            }
+            
+            // Arahkan ke halaman pembayaran
+            showPaymentMethods();
+        }
+
+        // ==================== TAMPIL MENU UTAMA ====================
+        function tampil(menu) {
+            if (menu === 'HOME') {
+                document.getElementById("hasil").innerHTML = `
+                    <div class="hero">
+                        <h1>Selamat Datang di CRISSss Restaurant</h1>
+                        <p>Nikmati pengalaman kuliner terbaik dengan berbagai pilihan menu spesial kami. Dari hidangan tradisional hingga modern, semua dibuat dengan bahan-bahan segar dan cita rasa autentik.</p>
+                        <button class="cta-button" onclick="tampil('MENU')">
+                            <i class="fas fa-arrow-right"></i> LIHAT MENU KAMI
+                        </button>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 50px;">
+                        <h2 class="section-title">Menu Populer</h2>
+                        <div class="menu-grid">
+                            ${generateMenuCard('Ayam Penyet Special', 25000, 'download.jpg')}
+                            ${generateMenuCard('Ramen', 20000, 'download (2).jpg')}
+                            ${generateMenuCard('Nasi Goreng Wagyu', 60000, 'download (3).jpg')}
+                            ${generateMenuCard('Jus Alpukat', 10000, 'download (6).jpg')}
+                        </div>
+                    </div>
+                `;
+            }
+            else if (menu === 'MENU') {
+                document.getElementById("hasil").innerHTML = `
+                    <h2 class="section-title">Menu Lengkap Kami</h2>
+                    <div class="menu-grid">
+                        ${generateMenuCard('Ayam Penyet Special', 25000, 'download.jpg')}
+                        ${generateMenuCard('Mie Goreng Special', 15000, 'download (1).jpg')}
+                        ${generateMenuCard('Ramen', 20000, 'download (2).jpg')}
+                        ${generateMenuCard('Nasi Goreng Wagyu', 60000, 'download (3).jpg')}
+                        ${generateMenuCard('Wagyu A5', 500000, 'download (4).jpg')}
+                        ${generateMenuCard('Jus Durian', 10000, 'download (5).jpg')}
+                        ${generateMenuCard('Jus Alpukat', 10000, 'download (6).jpg')}
+                        ${generateMenuCard('Jus Apple', 10000, 'download (7).jpg')}
+                        ${generateMenuCard('Jus Mango', 10000, 'download (8).jpg')}
+                        ${generateMenuCard('Jus Banana', 10000, 'download (9).jpg')}
+                    </div>
+                `;
+            }
+            else if (menu === 'PAYMENT') {
+                showPaymentMethods();
+            }
+            else if (menu === 'kontak') {
+                document.getElementById("hasil").innerHTML = `
+                    <div class="section-title">Hubungi Kami</div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px;">
+                        <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                            <h3 style="color: var(--primary); margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-info-circle"></i> Informasi Kontak
+                            </h3>
+                            <div style="margin-bottom: 20px;">
+                                <h4 style="color: var(--gray); margin-bottom: 10px;">Instagram</h4>
+                                <div style="display: flex; align-items: center; gap: 10px; font-size: 1.1rem;">
+                                    <i class="fab fa-instagram" style="color: #E4405F;"></i>
+                                    <span style="font-weight: bold;">@Tiannyapergi</span>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 20px;">
+                                <h4 style="color: var(--gray); margin-bottom: 10px;">TikTok</h4>
+                                <div style="display: flex; align-items: center; gap: 10px; font-size: 1.1rem;">
+                                    <i class="fab fa-tiktok" style="color: #000000;"></i>
+                                    <span style="font-weight: bold;">Crisstianjosafat0</span>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 20px;">
+                                <h4 style="color: var(--gray); margin-bottom: 10px;">Email</h4>
+                                <div style="display: flex; align-items: center; gap: 10px; font-size: 1.1rem;">
+                                    <i class="fas fa-envelope" style="color: var(--primary);"></i>
+                                    <span style="font-weight: bold;">JOSAFATCRISTIAN@gmail.com</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); padding: 30px; border-radius: 15px; color: white;">
+                            <h3 style="margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-gift"></i> Promo Spesial
+                            </h3>
+                            <div style="text-align: center; padding: 30px 20px;">
+                                <div style="font-size: 4rem; margin-bottom: 20px;">🎉</div>
+                                <h2 style="font-size: 2.5rem; margin-bottom: 15px; color: var(--secondary);">DISKON 50%</h2>
+                                <p style="font-size: 1.2rem; margin-bottom: 20px;">Untuk semua menu pada hari Senin & Kamis</p>
+                                <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; font-size: 1.1rem;">
+                                    <p><i class="fas fa-calendar-alt"></i> Setiap Senin & Kamis</p>
+                                    <p><i class="fas fa-clock"></i> Jam 10:00 - 21:00</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // Helper function untuk generate menu card
+        function generateMenuCard(name, price, image) {
+            return `
+                <div class="menu-card">
+                    <img src="${image}" alt="${name}" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80'">
+                    <div class="menu-content">
+                        <h3>${name}</h3>
+                        <p>Hidangan spesial dengan cita rasa autentik yang menggugah selera.</p>
+                        <span class="price">Rp ${price.toLocaleString()}</span>
+                        <div class="card-buttons">
+                            <button class="btn-add" onclick="addToCart('${name}', ${price})">
+                                <i class="fas fa-cart-plus"></i> Keranjang
+                            </button>
+                            <button class="btn-order" onclick="showOrderForm()">
+                                <i class="fas fa-shopping-bag"></i> Pesan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCart();
+        });
+    </script>
+</body>
+</html>
